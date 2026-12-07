@@ -1,0 +1,112 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trustlens}
+      POSTGRES_USER: ${POSTGRES_USER:-trustlens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  api:
+    build:
+      context: ./backend
+      target: api
+    restart: unless-stopped
+    init: true
+    env_file: ${APP_ENV_FILE:-.env}
+    environment:
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-production}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      ASYNC_SEARCH_ENABLED: ${ASYNC_SEARCH_ENABLED:-false}
+      UPLOAD_DIR: /data/uploads
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      OPENCLIP_MODEL: ${OPENCLIP_MODEL:-ViT-B-32}
+      OPENCLIP_PRETRAINED: ${OPENCLIP_PRETRAINED:-laion2b_s34b_b79k}
+      AUTHORIZED_INDEX_DIR: /data/index
+      HF_HOME: /data/models/huggingface
+      TORCH_HOME: /data/models/torch
+      UPLOAD_RETENTION_DAYS: ${UPLOAD_RETENTION_DAYS:-30}
+      CLAMAV_HOST: ${CLAMAV_HOST:-}
+      CLAMAV_PORT: ${CLAMAV_PORT:-3310}
+    volumes:
+      - uploads:/data/uploads
+      - vector-index:/data/index
+      - model-cache:/data/models
+      - ./authorized:/data/authorized:ro
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  worker:
+    build:
+      context: ./backend
+      target: ai-worker
+    profiles: [ai]
+    restart: unless-stopped
+    init: true
+    env_file: ${APP_ENV_FILE:-.env}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      CELERY_BROKER_URL: redis://redis:6379/1
+      UPLOAD_DIR: /data/uploads
+      AUTHORIZED_INDEX_DIR: /data/index
+      OPENCLIP_MODEL: ${OPENCLIP_MODEL:-ViT-B-32}
+      OPENCLIP_PRETRAINED: ${OPENCLIP_PRETRAINED:-laion2b_s34b_b79k}
+      HF_HOME: /data/models/huggingface
+      TORCH_HOME: /data/models/torch
+    volumes:
+      - uploads:/data/uploads
+      - vector-index:/data/index
+      - model-cache:/data/models
+      - ./authorized:/data/authorized:ro
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    init: true
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+volumes:
+  pgdata:
+  redis-data:
+  uploads:
+  vector-index:
+  model-cache:

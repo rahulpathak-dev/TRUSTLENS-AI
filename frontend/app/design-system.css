@@ -1,0 +1,371 @@
+:root {
+  color-scheme: dark;
+  --tl-ink: #edf2ff;
+  --tl-muted: #9aa8c2;
+  --tl-canvas: #080d19;
+  --tl-surface: #101a2d;
+  --tl-surface-raised: #14213a;
+  --tl-line: rgba(165, 184, 225, 0.14);
+  --tl-blue: #7898ff;
+  --tl-green: #70d7bd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--tl-canvas);
+  color: var(--tl-ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(106, 137, 255, 0.34);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid #8eacff;
+  outline-offset: 3px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.landing {
+  background:
+    radial-gradient(ellipse at 82% 9%, rgba(84, 89, 205, 0.12), transparent 35%),
+    #080d19;
+}
+
+.landing-nav {
+  height: 76px;
+  border-bottom-color: rgba(186, 200, 230, 0.08);
+}
+
+.land-brand {
+  letter-spacing: 0.12em;
+}
+
+.land-logo {
+  border-radius: 11px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 8px 26px rgba(63, 94, 201, 0.14);
+}
+
+.land-cta {
+  border-radius: 11px;
+  box-shadow: 0 8px 28px rgba(70, 96, 245, 0.2), inset 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.land-hero {
+  min-height: min(820px, 100svh);
+  background: radial-gradient(ellipse at 23% 45%, rgba(45, 80, 175, 0.11), transparent 45%);
+}
+
+.land-hero h1 {
+  font-weight: 650;
+  line-height: 1.04;
+}
+
+.land-pill {
+  border-color: rgba(145, 169, 232, 0.24);
+  background: rgba(24, 37, 64, 0.46);
+}
+
+.demo-window {
+  border-radius: 18px;
+  box-shadow: 0 36px 110px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.025), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.demo-image {
+  border-radius: 11px;
+}
+
+.step-card,
+.feature-card,
+.price-card {
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.step-card:hover,
+.feature-card:hover,
+.price-card:hover {
+  transform: translateY(-3px);
+}
+
+.land-section {
+  scroll-margin-top: 40px;
+}
+
+.faq-list details {
+  padding-block: 20px;
+}
+
+.faq-list summary {
+  font-size: 12px;
+}
+
+.land-footer {
+  row-gap: 22px;
+}
+
+.min-h-screen.grid[class*="lg:grid-cols"] > section:last-child > div {
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(165, 184, 225, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(20, 31, 53, 0.92), rgba(13, 21, 37, 0.94));
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.workspace {
+  min-height: 100svh;
+  color: var(--tl-ink);
+  background:
+    radial-gradient(ellipse at 74% -10%, rgba(65, 87, 190, 0.13), transparent 34%),
+    radial-gradient(ellipse at 18% 70%, rgba(30, 93, 105, 0.07), transparent 38%),
+    var(--tl-canvas);
+}
+
+.workspace > aside {
+  border-right-color: var(--tl-line);
+  background: rgba(9, 15, 28, 0.96);
+  box-shadow: 18px 0 55px rgba(0, 0, 0, 0.12);
+}
+
+.workspace aside nav button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #a0aec6;
+  font-size: 13px;
+}
+
+.workspace aside nav button:hover {
+  background: rgba(255, 255, 255, 0.045);
+  color: #f0f4ff;
+}
+
+.workspace aside nav button[class*="bg-[#e9f5ec]"] {
+  border-color: rgba(111, 143, 255, 0.17);
+  background: linear-gradient(100deg, rgba(83, 112, 220, 0.2), rgba(83, 112, 220, 0.08));
+  color: #c3d0ff;
+  box-shadow: inset 2px 0 #829aff;
+}
+
+.workspace aside [class*="bg-[#f1f7f1]"] {
+  border: 1px solid rgba(116, 150, 233, 0.14);
+  background: linear-gradient(145deg, rgba(40, 58, 99, 0.52), rgba(18, 30, 52, 0.82));
+}
+
+.workspace > div > header {
+  height: 68px;
+  border-bottom-color: var(--tl-line);
+  background: rgba(8, 14, 26, 0.82);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.workspace main {
+  min-height: calc(100svh - 68px);
+}
+
+.workspace main h1,
+.workspace main h2,
+.workspace main h3 {
+  font-family: Manrope, "DM Sans", sans-serif;
+}
+
+.workspace main h1 {
+  color: #f0f4ff;
+  letter-spacing: -0.045em;
+}
+
+.workspace main > header {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.workspace .bg-white {
+  border-color: var(--tl-line);
+  background: linear-gradient(155deg, rgba(17, 27, 46, 0.98), rgba(13, 22, 38, 0.98));
+}
+
+.workspace main .rounded-2xl.border,
+.workspace main .rounded-xl.border {
+  border-color: var(--tl-line);
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.14), inset 0 1px rgba(255, 255, 255, 0.018);
+}
+
+.workspace .shadow-soft {
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.025);
+}
+
+.workspace [class*="bg-[#f6f8f5]"],
+.workspace [class*="bg-[#f7f9f6]"],
+.workspace [class*="bg-[#fafcf9]"] {
+  border-color: rgba(165, 184, 225, 0.11);
+  background: rgba(9, 16, 29, 0.76);
+}
+
+.workspace [class*="bg-[#e9f5ec]"],
+.workspace [class*="bg-[#eff7f1]"],
+.workspace [class*="bg-[#f0f7f1]"],
+.workspace [class*="bg-[#eaf5ed]"],
+.workspace [class*="bg-blue-50"] {
+  background: rgba(82, 112, 221, 0.14);
+  color: #c3d0ff;
+}
+
+.workspace [class*="bg-[#1d4ed8]"],
+.workspace button[class*="bg-blue-600"] {
+  border: 1px solid rgba(160, 181, 255, 0.22);
+  background: linear-gradient(110deg, #456cf0, #665de3);
+  box-shadow: 0 8px 24px rgba(64, 91, 220, 0.22), inset 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.workspace [class*="bg-[#1d4ed8]"]:hover,
+.workspace button[class*="bg-blue-600"]:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.workspace button {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.workspace button:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.65);
+  transform: none;
+}
+
+.workspace .text-forest {
+  color: #a8baff;
+}
+
+.workspace .bg-forest {
+  background: #4a68df;
+}
+
+.workspace .text-slate-500,
+.workspace .text-slate-600 {
+  color: #a2aec4;
+}
+
+.workspace .text-slate-400 {
+  color: #8290aa;
+}
+
+.workspace .text-slate-700,
+.workspace .text-ink {
+  color: #e4eaf7;
+}
+
+.workspace .border-slate-200,
+.workspace .border-slate-300,
+.workspace [class*="border-slate-"] {
+  border-color: var(--tl-line);
+}
+
+.workspace input:not([type="checkbox"]):not([type="range"]),
+.workspace textarea,
+.workspace select {
+  min-height: 42px;
+  border-color: rgba(165, 184, 225, 0.2);
+  border-radius: 11px;
+  background: rgba(7, 13, 24, 0.76);
+  color: #edf2ff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.workspace input:not([type="checkbox"]):not([type="range"]):focus,
+.workspace textarea:focus,
+.workspace select:focus {
+  border-color: rgba(130, 157, 255, 0.7);
+  background: #0c1527;
+  box-shadow: 0 0 0 4px rgba(91, 119, 234, 0.13);
+  outline: none;
+}
+
+.workspace input[type="checkbox"],
+.workspace input[type="range"] {
+  accent-color: #8199ff;
+}
+
+.workspace table thead {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.workspace table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.workspace table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.workspace .recharts-cartesian-grid line {
+  stroke: rgba(165, 184, 225, 0.12);
+}
+
+.workspace .recharts-text {
+  fill: #8f9db5;
+}
+
+.workspace .recharts-default-tooltip {
+  border: 1px solid var(--tl-line) !important;
+  border-radius: 12px !important;
+  background: #111b2e !important;
+  color: #edf2ff !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+.workspace footer {
+  color: #74829c;
+}
+
+@media (max-width: 680px) {
+  .landing-nav {
+    padding-inline: 16px;
+  }
+
+  .land-hero {
+    min-height: auto;
+  }
+
+  .workspace > aside {
+    width: min(84vw, 300px);
+  }
+
+  .workspace > div > header {
+    padding-inline: 16px;
+  }
+
+  .workspace main {
+    padding-inline: 16px;
+  }
+
+  .min-h-screen.grid[class*="lg:grid-cols"] > section:last-child > div {
+    padding: 26px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

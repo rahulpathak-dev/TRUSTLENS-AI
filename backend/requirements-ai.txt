@@ -1,0 +1,5 @@
+-r requirements.txt
+open_clip_torch==4.2.2
+faiss-cpu==1.16.1
+torch==2.14.1
+torchvision==0.29.1
