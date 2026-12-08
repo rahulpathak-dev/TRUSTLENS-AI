@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Camera } from 'lucide-react';
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -14,7 +13,6 @@ export default function PwaClient() {
   const [iosInstallHint, setIosInstallHint] = useState(false);
   const [offlineSetupFailed, setOfflineSetupFailed] = useState(false);
   const [installError, setInstallError] = useState('');
-  const [cameraAvailable, setCameraAvailable] = useState(false);
 
   useEffect(() => {
     setOffline(!navigator.onLine);
@@ -34,13 +32,6 @@ export default function PwaClient() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
     window.addEventListener('appinstalled', handleInstalled);
 
-    const updateCameraAvailability = () => {
-      setCameraAvailable(Boolean(document.querySelector('input[type="file"][accept*="image/"]')));
-    };
-    const uploadObserver = new MutationObserver(updateCameraAvailability);
-    uploadObserver.observe(document.body, { childList: true, subtree: true });
-    updateCameraAvailability();
-
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
     const isAppleMobile = /iphone|ipad|ipod/i.test(navigator.userAgent);
     setIosInstallHint(!isStandalone && isAppleMobile);
@@ -57,7 +48,6 @@ export default function PwaClient() {
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleInstalled);
-      uploadObserver.disconnect();
     };
   }, []);
 
@@ -71,23 +61,6 @@ export default function PwaClient() {
     } catch {
       setInstallError('The install prompt could not be opened. Try your browser menu instead.');
     }
-  }
-
-  function openCameraPicker() {
-    const input = document.querySelector<HTMLInputElement>('input[type="file"][accept*="image/"]');
-    if (!input) return;
-    const previousCapture = input.getAttribute('capture');
-    let restoreTimer: number | undefined;
-    input.setAttribute('capture', 'environment');
-    const restoreCapture = () => {
-      input.removeEventListener('change', restoreCapture);
-      if (previousCapture === null) input.removeAttribute('capture');
-      else input.setAttribute('capture', previousCapture);
-      if (restoreTimer !== undefined) window.clearTimeout(restoreTimer);
-    };
-    input.addEventListener('change', restoreCapture, { once: true });
-    restoreTimer = window.setTimeout(restoreCapture, 30_000);
-    input.click();
   }
 
   return (
@@ -107,17 +80,6 @@ export default function PwaClient() {
           className="fixed bottom-5 right-5 z-40 rounded-xl bg-[#102a43] px-4 py-3 text-sm font-semibold text-white shadow-lg"
         >
           Install TrustLens AI
-        </button>
-      )}
-      {cameraAvailable && !offline && (
-        <button
-          type="button"
-          onClick={openCameraPicker}
-          aria-label="Take a photo for image analysis"
-          className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-lg sm:hidden"
-        >
-          <Camera size={16} />
-          Use camera
         </button>
       )}
       {iosInstallHint && !installPrompt && (
