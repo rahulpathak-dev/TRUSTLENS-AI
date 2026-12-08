@@ -3,7 +3,7 @@ from alembic import op
 import sqlalchemy as sa
 from sqlalchemy import inspect
 
-revision = "0003_match_evidence_saved_results"
+revision = "0003_match_evidence_saved"
 down_revision = "0002_public_search_results"
 branch_labels = None
 depends_on = None
