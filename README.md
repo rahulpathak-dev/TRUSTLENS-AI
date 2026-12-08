@@ -1,4 +1,7 @@
 <div align="center">
+## Live Demo
+[Open TrustLens AI](## Live Demo
+[Open TrustLens AI](https://trustlens-ai-delta-gold.vercel.app)
 
 # TRUSTLENS AI
 
